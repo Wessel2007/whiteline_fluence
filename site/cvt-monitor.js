@@ -33,10 +33,10 @@
     // download com o aviso "baixe só por aqui". Vazio = não mostra. Gere com:
     //   Get-FileHash cvt-monitor.apk -Algorithm SHA256   (PowerShell)
     // e cole em minúsculas. Atualize junto com o APK, a cada versão nova.
-    apkSha256: '41885a027b5ff03799bb15db2f6dad6a8bda533a4f49ff988c5c59ca9f2dc850',
+    apkSha256: 'f964958e230193c12377b8d30218bcecabb4ded8bfe9527fdfd5304abe04359b',
 
     // Versão do APK publicado (ex.: '1.0.0'), mostrada junto da impressão digital.
-    apkVersao: '1.0.10',
+    apkVersao: '1.1.0',
 
     // Preço (texto, com vírgula). precoDepois = preço cheio depois do
     // lançamento; deixe '' para não mostrar.
