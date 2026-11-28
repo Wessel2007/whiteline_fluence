@@ -1,6 +1,6 @@
 {
-  "versionCode": 12,
-  "versionName": "1.0.10",
-  "notas": "Preparação para novos carros: o diagnóstico agora também lê carros da Nissan. No Fluence e no Lancer nada muda. Instale por cima: a chave continua.",
+  "versionCode": 13,
+  "versionName": "1.1.0",
+  "notas": "Novo: funciona deitado na central multimídia do carro, o acelerador vai de 0 a 100% e as Configurações avisam se falta a voz em português. Instale por cima: a chave continua.",
   "url": "https://whitelinefluence.com/cvt-monitor.html?utm_source=app-atualizacao#gratis"
 }
