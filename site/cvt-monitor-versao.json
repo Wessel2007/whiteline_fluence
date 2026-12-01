@@ -1,6 +1,6 @@
 {
-  "versionCode": 14,
-  "versionName": "1.1.1",
-  "notas": "Ferramenta de diagnóstico mais precisa, relatório de suporte mais completo e início dos testes com o Nissan Sentra 2.0. Instale por cima: a chave continua.",
+  "versionCode": 15,
+  "versionName": "1.2.0",
+  "notas": "Novo: o app diz se o seu scanner lê o câmbio (Configurações › Scanner) e explica o motivo quando a temperatura não aparece. Instale por cima: a chave continua.",
   "url": "https://whitelinefluence.com/cvt-monitor.html?utm_source=app-atualizacao#gratis"
 }
