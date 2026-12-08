@@ -1,6 +1,6 @@
 {
-  "versionCode": 15,
-  "versionName": "1.2.0",
-  "notas": "Novo: o app diz se o seu scanner lê o câmbio (Configurações › Scanner) e explica o motivo quando a temperatura não aparece. Instale por cima: a chave continua.",
+  "versionCode": 16,
+  "versionName": "1.2.1",
+  "notas": "Correção: desligar o carro com o app conectado não desliga mais a leitura da temperatura do câmbio. Instale por cima: a chave continua.",
   "url": "https://whitelinefluence.com/cvt-monitor.html?utm_source=app-atualizacao#gratis"
 }
