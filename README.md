@@ -98,11 +98,12 @@ Página estática à parte, no mesmo esquema do Guia de compra, para o app Andro
 
 **Vendas abertas desde 21/11/2026** (PR #12): `caktoUrl` = lote de R$ 39,90 (`https://pay.cakto.com.br/cdm58z2`), `caktoUrlDepois` = R$ 49,90 (`https://pay.cakto.com.br/7jkkqrz`), APK 1.0.0 em `site/downloads/cvt-monitor.apk`.
 
-- **Ordem das seções**: topo → 01 Por que monitorar → 02 Como começar (`#gratis`: 4 passos, baixar → plugar → testar → comprar, com o botão de download no 1º) → 03 O app (`#telas`: 3 prints paradas de `site/assets/cvt-app/`, que viram carrossel de arrastar no celular) → 04 Compatibilidade → 05 Comparação → 06 Preço → 07 Quem fez → 08 Dúvidas. O id `gratis` **não pode mudar**: o app abre `cvt-monitor.html#gratis` pelo `url` do `cvt-monitor-versao.json`, e o passo a passo também aponta para lá.
+- **Ordem das seções**: topo → 01 Por que monitorar → 02 Como começar (`#gratis`: 4 passos, baixar → plugar → testar → comprar, com o botão de download no 1º) → 03 O app (`#telas`: 3 prints paradas de `site/assets/cvt-app/`, que viram carrossel de arrastar no celular) → 04 Compatibilidade → 05 Comparação → 06 Preço → 07 Quem fez → 08 Dúvidas. O id `gratis` **não pode mudar**: o passo a passo e a página de novidades apontam para lá (até 08/12/2026 era também o `url` do aviso de versão nova).
 - **Versão nova do app** (passo a passo completo no `docs/RELEASE.md` do repositório do app):
   1. troque `site/downloads/cvt-monitor.apk`;
   2. no `CONFIG`, atualize `apkSha256` e `apkVersao`;
-  3. em `site/cvt-monitor-versao.json`, atualize `versionCode`, `versionName` e `notas`. O app confere esse arquivo ao abrir (no máximo a cada 12 h) e, se o `versionCode` for maior que o instalado, mostra no Painel "Versão X disponível". O `url` precisa começar com `https://whitelinefluence.com/`, senão o app ignora.
+  3. em `site/cvt-monitor-versao.json`, atualize `versionCode`, `versionName` e `notas`. O app confere esse arquivo ao abrir (no máximo a cada 12 h) e, se o `versionCode` for maior que o instalado, mostra no Painel "Versão X disponível", com a frase das `notas`. O botão "Baixar" do aviso abre o `url`, que desde 08/12/2026 é `cvt-monitor-novidades.html?utm_source=app-atualizacao` (precisa começar com `https://whitelinefluence.com/`, senão o app ignora);
+  4. em `site/cvt-monitor-novidades.html`, atualize o cartão "Versão mais nova" (número, data, frase e texto do botão) e adicione a versão no topo da lista, com `id="vA-B-C"`. Escreva para o cliente: o que mudou e para quem, sem termos técnicos e sem nomes de clientes ou testadores.
 - **Cabeçalhos** (`site/vercel.json`): `/downloads/*` sai como `application/vnd.android.package-archive` e, junto com `/cvt-monitor-versao.json`, sem cache, para a versão nova aparecer na hora.
 
 - **Tudo que muda fica no `CONFIG`**, no topo do `cvt-monitor.js`:
