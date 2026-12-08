@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Novidades · CVT Monitor</title>
+<meta name="description" content="O que mudou em cada versão do app CVT Monitor WhiteLine, da 1.0.0 até a mais nova, e o botão para baixar a versão atual.">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://whitelinefluence.com/cvt-monitor-novidades.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b0c;--bg2:#141416;--bg3:#1c1c1f;--fg:#f4f3f1;--red:#e3262c;--red-hi:#ff3b3f;--ok:#3ecf8e;--line:rgba(244,243,241,.12);--muted:rgba(244,243,241,.78);--dim:rgba(244,243,241,.55);--mono:'JetBrains Mono',ui-monospace,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:'Archivo',system-ui,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.65}
+a{color:var(--fg);text-decoration:underline;text-decoration-color:rgba(227,38,44,.7);text-underline-offset:3px}
+a:hover{color:var(--red-hi)}
+::selection{background:var(--red);color:#fff}
+:focus-visible{outline:2px solid var(--red-hi);outline-offset:3px}
+.nav{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px clamp(16px,4vw,48px);background:rgba(11,11,12,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.07)}
+.nav a{text-decoration:none;font-weight:600;font-size:15px}
+.brand{font-weight:900;font-stretch:125%;letter-spacing:.02em}
+.brand span{color:var(--red)}
+main{max-width:760px;margin:0 auto;padding:clamp(32px,6vw,72px) 16px 40px}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+h1{font-size:clamp(34px,7vw,56px);line-height:1.05;font-weight:900;font-stretch:110%;margin:10px 0 14px;letter-spacing:-.01em}
+p,li{color:var(--muted);font-size:16px}
+strong{color:var(--fg)}
+
+/* Cartão da versão mais nova, com o download */
+.atual{margin:26px 0 12px;padding:22px 22px 18px;border:1px solid rgba(227,38,44,.45);border-radius:20px;background:linear-gradient(180deg,rgba(227,38,44,.10),var(--bg2) 70%)}
+.atual .kicker{color:var(--red-hi)}
+.atual h2{margin:6px 0 4px;font-size:26px;line-height:1.2;font-weight:900;font-stretch:110%}
+.atual p{margin:6px 0}
+.btn{display:inline-flex;align-items:center;gap:8px;margin:12px 0 6px;padding:14px 22px;border-radius:999px;background:var(--red);color:#fff;text-decoration:none;font-weight:800;font-size:16px}
+.btn:hover{background:var(--red-hi);color:#fff}
+.fine{font-size:14px;color:var(--dim)}
+
+/* Lista de versões */
+.versao{padding:28px 0 6px;border-top:1px solid rgba(244,243,241,.08);scroll-margin-top:72px}
+.versao:first-of-type{border-top:0}
+.v-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.versao h3{margin:0;font-size:24px;line-height:1.2;font-weight:900;font-stretch:110%}
+.data{font-family:var(--mono);font-size:13px;color:var(--dim)}
+.selo{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--dim)}
+.selo-nova{border-color:rgba(227,38,44,.6);color:var(--red-hi)}
+.versao ul{list-style:none;padding:0;margin:12px 0 0}
+.versao li{position:relative;margin:10px 0;padding-left:104px}
+.tag{position:absolute;left:0;top:3px;width:92px;text-align:center;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:2px 0;border-radius:6px;background:var(--bg3);border:1px solid var(--line);color:var(--muted)}
+.t-novo{color:var(--red-hi);border-color:rgba(227,38,44,.45)}
+.t-correcao{color:var(--ok);border-color:rgba(62,207,142,.4)}
+.aviso{margin:12px 0 0;padding:12px 16px;border-left:3px solid var(--red);background:var(--bg2);border-radius:0 12px 12px 0;font-size:15px}
+@media (max-width:520px){
+  .versao li{padding-left:0}
+  .tag{position:static;display:inline-block;width:auto;padding:1px 8px;margin-right:6px}
+}
+footer{max-width:760px;margin:0 auto;padding:32px 16px 48px;border-top:1px solid rgba(244,243,241,.08);display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;font-size:14px}
+footer a{text-decoration:none;font-weight:600}
+.meta{font-family:var(--mono);font-size:12px;color:var(--dim)}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <a class="brand" href="cvt-monitor.html">CVT <span>MONITOR</span></a>
+  <a href="cvt-monitor.html">← Voltar para o app</a>
+</nav>
+
+<main>
+  <div class="kicker">CVT Monitor WhiteLine · Novidades</div>
+  <h1>O que mudou em cada versão</h1>
+  <p>Toda atualização é grátis para quem tem a chave. Aqui está o que entrou em cada uma, da mais nova para a mais antiga.</p>
+
+  <!-- A CADA VERSÃO NOVA: atualize este cartão (número, data e frase) e adicione a versão no topo da lista abaixo.
+       O app abre esta página pelo aviso "Versão X disponível" (url do cvt-monitor-versao.json). -->
+  <section class="atual" aria-labelledby="atual-t">
+    <div class="kicker">Versão mais nova</div>
+    <h2 id="atual-t">1.2.1 <span class="data">· 08/12/2026</span></h2>
+    <p>Correção: desligar o carro com o app conectado não desliga mais a leitura da temperatura do câmbio.</p>
+    <a class="btn" href="api/download?o=novidades" data-apk>Baixar a versão 1.2.1 <span aria-hidden="true">↓</span></a>
+    <p class="fine"><strong>Instale por cima</strong> da versão que você já tem: a chave e o histórico continuam. Abra esta página no celular Android. Baixe o app só pelo site WhiteLine; a impressão digital do arquivo oficial está na <a href="cvt-monitor.html#gratis">página do app</a>.</p>
+  </section>
+
+  <section aria-label="Todas as versões">
+
+  <article class="versao" id="v1-2-1">
+    <div class="v-head"><h3>1.2.1</h3><span class="data">08/12/2026</span><span class="selo selo-nova">Mais nova</span></div>
+    <ul>
+      <li><span class="tag t-correcao">Correção</span>Com alguns scanners, desligar o carro com o app conectado fazia o app achar que o scanner tinha travado. Na segunda vez, a leitura da temperatura do câmbio ficava desligada por 7 dias. Isso não acontece mais.</li>
+      <li><span class="tag t-correcao">Correção</span>Se a leitura do câmbio já foi desligada por causa disso, ela volta sozinha depois de atualizar.</li>
+    </ul>
+  </article>
+
+  <article class="versao" id="v1-2-0">
+    <div class="v-head"><h3>1.2.0</h3><span class="data">01/12/2026</span></div>
+    <ul>
+      <li><span class="tag t-novo">Novo</span>O app diz se o seu scanner consegue ler o câmbio. O resultado aparece no Painel, em Configurações › Scanner e na tela da chave, então dá para saber antes de comprar.</li>
+    </ul>
+  </article>
+
+  <article class="versao" id="v1-1-1">
+    <div class="v-head"><h3>1.1.1</h3><span class="data">01/12/2026</span></div>
+    <ul>
+      <li><span class="tag t-novo">Novo</span>Nissan Sentra 2.0 CVT <strong>em teste</strong>: por enquanto, só a temperatura do óleo do câmbio. Espere a confirmação antes de comprar para o Sentra.</li>
+      <li><span class="tag">Melhoria</span>A gravação da ferramenta de diagnóstico descarta respostas trocadas do scanner.</li>
+      <li><span class="tag">Melhoria</span>O relatório de suporte leva mais informações, para o suporte resolver mais rápido.</li>
+    </ul>
+  </article>
+
+  <article class="versao" id="v1-1-0">
+    <div class="v-head"><h3>1.1.0</h3><span class="data">28/11/2026</span></div>
+    <ul>
+      <li><span class="tag t-novo">Novo</span>O app funciona na <strong>central multimídia</strong> do carro e em tablet, com a tela deitada, as abas na lateral e o Painel em duas colunas. No celular nada muda.</li>
+      <li><span class="tag t-correcao">Correção</span>Acelerador de 0 a 100%: com o pé fora do pedal, ele marcava 12 a 15%.</li>
+      <li><span class="tag">Melhoria</span>Aviso de voz: as Configurações avisam se o aparelho não tem voz em português (comum em central multimídia) e têm o botão "Ouvir um teste".</li>
+    </ul>
+  </article>
+
+  <article class="versao" id="v1-0-10">
+    <div class="v-head"><h3>1.0.10</h3><span class="data">28/11/2026</span></div>
+    <ul>
+      <li><span class="tag">Melhoria</span>A ferramenta de diagnóstico procura os dados do câmbio também onde os carros Nissan costumam guardar. Foi o primeiro passo para o Sentra.</li>
+      <li><span class="tag">Melhoria</span>Gravação de diagnóstico mais rápida quando o carro manda muitos dados.</li>
+    </ul>
+  </article>
+
+  <article class="versao" id="v1-0-9">
+    <div class="v-head"><h3>1.0.9</h3><span class="data">27/11/2026</span></div>
+    <ul>
+      <li><span class="tag t-novo">Novo</span>Compartilhe nos stories: cada viagem do Histórico e cada resultado do Desempenho viram uma imagem com a temperatura máxima do câmbio ou o tempo do 0 a 100.</li>
+      <li><span class="tag t-novo">Novo</span>Botão "Comprar a chave" na tela da licença.</li>
+    </ul>
+  </article>
+
+  <article class="versao" id="v1-0-8">
+    <div class="v-head"><h3>1.0.8</h3><span class="data">27/11/2026</span></div>
+    <ul>
+      <li><span class="tag t-correcao">Correção</span>O consumo instantâneo voltou no Fluence: o km/l ficava em "—".</li>
+      <li><span class="tag">Melhoria</span>Em desaceleração, sem gastar combustível, o consumo mostra 99 km/l em vez de sumir.</li>
+      <li><span class="tag">Melhoria</span>A aba Consumo avisa quando o carro não informa o nível do tanque.</li>
+    </ul>
+  </article>
+
+  <article class="versao" id="v1-0-7">
+    <div class="v-head"><h3>1.0.7</h3><span class="data">24/11/2026</span></div>
+    <ul>
+      <li><span class="tag t-correcao">Correção</span>Scanners que cortam a resposta do câmbio no meio passam sozinhos para a leitura curta, só com a temperatura, sem precisar reconectar.</li>
+    </ul>
+  </article>
+
+  <article class="versao" id="v1-0-6">
+    <div class="v-head"><h3>1.0.6</h3><span class="data">24/11/2026</span></div>
+    <ul>
+      <li><span class="tag t-novo">Novo</span>Mitsubishi Lancer 2.0 CVT: temperatura do óleo, relação, polias, lockup e patinação. O carro é reconhecido pelo chassi ou escolhido em Configurações › Carro.</li>
+    </ul>
+  </article>
+
+  <article class="versao" id="v1-0-5">
+    <div class="v-head"><h3>1.0.5</h3><span class="data">23/11/2026</span></div>
+    <ul>
+      <li><span class="tag t-correcao">Correção</span>Scanners que travam com a leitura completa do câmbio passam sozinhos para a leitura curta, só com a temperatura. Se travarem também nela, o app continua lendo o motor.</li>
+    </ul>
+  </article>
+
+  <article class="versao" id="v1-0-4">
+    <div class="v-head"><h3>1.0.4</h3><span class="data">23/11/2026</span></div>
+    <ul>
+      <li><span class="tag t-novo">Novo</span>Botão "Enviar relatório ao suporte", em Configurações › Ajuda: você recebe um código, manda no direct e o suporte vê o que aconteceu com o seu carro e o seu scanner.</li>
+      <li><span class="tag">Melhoria</span>Se o câmbio não responder ao conectar, o app tenta de novo a cada 30 segundos.</li>
+    </ul>
+  </article>
+
+  <article class="versao" id="v1-0-3">
+    <div class="v-head"><h3>1.0.3</h3><span class="data">21/11/2026</span></div>
+    <ul>
+      <li><span class="tag t-correcao">Correção</span>O app fechava ao abrir a partir da segunda vez.</li>
+    </ul>
+    <p class="aviso">Se você ainda está na 1.0.0, 1.0.1 ou 1.0.2, o aviso de versão nova não aparece porque o app fecha antes. Baixe a versão mais nova pelo botão do topo e instale por cima: a chave continua.</p>
+  </article>
+
+  <article class="versao" id="v1-0-2">
+    <div class="v-head"><h3>1.0.2</h3><span class="data">21/11/2026</span></div>
+    <ul>
+      <li><span class="tag t-correcao">Correção</span>Local certo da porta OBD do Fluence no app: console central, abaixo do rádio, atrás de uma tampinha.</li>
+    </ul>
+  </article>
+
+  <article class="versao" id="v1-0-1">
+    <div class="v-head"><h3>1.0.1</h3><span class="data">21/11/2026</span></div>
+    <ul>
+      <li><span class="tag t-novo">Novo</span>Botão "Tenho uma chave de acesso" na tela inicial e o <a href="cvt-monitor-como-usar.html">passo a passo de como usar</a>.</li>
+    </ul>
+  </article>
+
+  <article class="versao" id="v1-0-0">
+    <div class="v-head"><h3>1.0.0</h3><span class="data">21/11/2026</span><span class="selo">Lançamento</span></div>
+    <ul>
+      <li><span class="tag t-novo">Novo</span>Temperatura do óleo do câmbio do Renault Fluence 2.0 CVT, com relação, polias, lockup e patinação.</li>
+      <li><span class="tag t-novo">Novo</span>Alertas por voz quando o óleo passa de 90&nbsp;°C e de 110&nbsp;°C, mesmo com a tela apagada.</li>
+      <li><span class="tag t-novo">Novo</span>Dados do motor, consumo, histórico de viagens, desempenho (0 a 100 e retomada) e contador de desgaste do fluido.</li>
+      <li><span class="tag t-novo">Novo</span>Códigos de erro do motor e do câmbio, só leitura: o app não apaga nem altera nada no carro.</li>
+      <li><span class="tag t-novo">Novo</span>Teste grátis de 5 minutos por dia com o carro de verdade e modo demonstração com todas as telas.</li>
+    </ul>
+  </article>
+
+  </section>
+</main>
+
+<footer>
+  <span class="meta">© 2026 Whiteline Fluence · CVT Monitor</span>
+  <span><a href="cvt-monitor.html">CVT Monitor</a> &nbsp;·&nbsp; <a href="cvt-monitor-como-usar.html">Como usar</a> &nbsp;·&nbsp; <a href="cvt-monitor-termos.html">Termos</a></span>
+</footer>
+<script src="cvt-monitor-novidades.js"></script>
+</body>
+</html>
