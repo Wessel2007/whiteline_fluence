@@ -1,6 +1,6 @@
 {
-  "versionCode": 17,
-  "versionName": "1.2.2",
-  "notas": "Correção no Nissan Sentra (em teste): a temperatura do câmbio aparecia alta demais com o carro frio e sai até ser confirmada. Instale por cima: a chave continua.",
+  "versionCode": 18,
+  "versionName": "1.3.0",
+  "notas": "Novo: Nissan Sentra 2.0 CVT compatível, com a temperatura do óleo do câmbio, a relação e as polias. Instale por cima: a chave continua.",
   "url": "https://whitelinefluence.com/cvt-monitor-novidades.html?utm_source=app-atualizacao"
 }
