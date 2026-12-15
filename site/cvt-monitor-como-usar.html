@@ -38,6 +38,11 @@ li{margin:7px 0}
 .need{margin:26px 0 6px;padding:20px 22px;border:1px solid var(--line);border-radius:18px;background:var(--bg2)}
 .need h2{margin:0 0 10px;font-size:19px}
 .need ul{margin:0}
+.pick{margin:14px 0 6px;padding:20px 22px;border:1px solid rgba(79,213,127,.4);border-radius:18px;background:rgba(79,213,127,.05);scroll-margin-top:80px}
+.pick h2{margin:0 0 8px;font-size:19px}
+.pick p{margin:0 0 10px}
+.pick-name{font-family:var(--mono);font-size:13px!important;color:var(--fg)!important;margin:6px 0 10px!important}
+.pick-note{margin:12px 0 0!important;font-size:14px!important;color:var(--dim)!important}
 .step{position:relative;margin:28px 0;padding:24px 22px 18px;border:1px solid var(--line);border-radius:22px;background:var(--bg2);scroll-margin-top:80px}
 .step-n{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:12px;background:var(--red);color:#fff;font-weight:900;font-size:19px}
 .step h2{display:flex;align-items:center;gap:12px;margin:0 0 6px;font-size:clamp(21px,4.4vw,26px);line-height:1.2;font-weight:850;font-stretch:105%}
@@ -87,6 +92,7 @@ footer a{text-decoration:none;font-weight:600}
   <p class="lead">Do scanner na mão até a temperatura do câmbio na tela, em 5 passos. Leva uns 5 minutos na primeira vez. Depois, o app conecta sozinho.</p>
 
   <ul class="toc" aria-label="Passos">
+    <li><a href="#qual-scanner">Qual scanner</a></li>
     <li><a href="#instalar">1 · Instalar</a></li>
     <li><a href="#chave">2 · Ativar a chave</a></li>
     <li><a href="#scanner">3 · Plugar o scanner</a></li>
@@ -99,10 +105,19 @@ footer a{text-decoration:none;font-weight:600}
     <h2>O que você precisa</h2>
     <ul>
       <li>Um <strong>celular Android</strong> 8 ou mais novo. iPhone não funciona.</li>
-      <li>Um <strong>scanner OBD2 ELM327 Bluetooth</strong> (v1.5), comprado à parte. É aquele aparelhinho que encaixa na porta de diagnóstico do carro. Prefira o <strong>Bluetooth</strong>: o modelo Wi-Fi não funciona com o app.</li>
+      <li>Um <strong>scanner OBD2 ELM327 v1.5 Bluetooth de placa dupla</strong>, comprado à parte. É o aparelhinho que encaixa na porta de diagnóstico do carro. <a href="#qual-scanner">Veja qual eu uso</a>.</li>
       <li>Se você comprou: a <strong>chave de acesso</strong> que chegou no seu e-mail (<span class="key">CVT-XXXX-XXXX-XXXX</span>). Confira também a caixa de spam.</li>
     </ul>
   </div>
+
+  <section class="pick" id="qual-scanner">
+    <h2>Qual scanner comprar</h2>
+    <p>Eu uso e recomendo o <strong>ELM327 v1.5 de placa dupla, com o chip PIC18F25K80</strong>. Com ele o app lê o câmbio sem truque: todos os dados chegam certos e completos.</p>
+    <a class="btn" href="https://meli.la/2iNwjpo" target="_blank" rel="noopener sponsored">Ver no Mercado Livre ↗</a>
+    <p class="pick-name">Scanner Automotivo Obd2 Placa Dupla Vs1.5 Elm327 Pic18f25k80</p>
+    <div class="warn"><p><b>Fuja das cópias muito baratas.</b> As de uma placa só muitas vezes escrevem “v1.5” na caixa, mas não conseguem falar com o módulo do câmbio ou entregam só parte dos dados. Eu vou atualizando o app para aceitar o máximo de modelos, mas com elas não dá para garantir. E tem que ser <strong>Bluetooth</strong>: o modelo Wi-Fi não funciona com o app.</p></div>
+    <p class="pick-note">Link de afiliado: você não paga nada a mais e ajuda o canal. Já tem um scanner? Teste nos 5 minutos grátis por dia: o app diz em <span class="ui">Configurações › Scanner</span> se ele lê o câmbio.</p>
+  </section>
 
   <section class="step" id="instalar">
     <h2><span class="step-n">1</span>Baixe e instale o app</h2>
@@ -201,13 +216,14 @@ footer a{text-decoration:none;font-weight:600}
   <details>
     <summary>Conecta e cai, ou demora muito para conectar</summary>
     <div>
-      <p>Tente de novo uma vez. Alguns scanners mais baratos são instáveis. Se continuar, tire o scanner, encaixe de novo e reconecte.</p>
+      <p>Tente de novo uma vez. Os scanners mais baratos, de uma placa só, costumam ser instáveis. Se continuar, tire o scanner, encaixe de novo e reconecte. Se nada resolver, o problema é o scanner: <a href="#qual-scanner">veja qual eu uso</a>.</p>
     </div>
   </details>
   <details>
     <summary>"Módulo do câmbio: Sem resposta" ou a temperatura do câmbio não aparece</summary>
     <div>
-      <p>Alguns scanners não conseguem conversar com o módulo do câmbio. Fale com a gente pelo direct e mande um print da tela "Tudo pronto": a gente vê o que dá para fazer, e a garantia de 7 dias vale nesse caso.</p>
+      <p>Quase sempre é o scanner: as cópias mais baratas, de uma placa só, muitas vezes não conseguem conversar com o módulo do câmbio. O app avisa isso em <span class="ui">Configurações › Scanner</span>. A solução é trocar por um de placa dupla, com o chip PIC18F25K80: <a href="#qual-scanner">veja qual eu uso</a>.</p>
+      <p>Na dúvida, fale com a gente pelo direct e mande um print da tela "Tudo pronto": a gente vê o que dá para fazer, e a garantia de 7 dias vale nesse caso.</p>
     </div>
   </details>
   <details>
