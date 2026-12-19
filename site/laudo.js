@@ -60,7 +60,33 @@
     return out;
   }
 
+  // Dois carros do mesmo modelo e ano têm o começo do chassi igual: o final também precisa conferir.
+  // A página embaralha o chassi (a mesma conta do app, Laudo.vinHash) e só recebe "confere" ou "não".
+  var current = null;
+  function checkVin(e) {
+    e.preventDefault();
+    var l = current, end = $('vin').value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(-6), out = $('vin-status');
+    if (!l || end.length !== 6) { out.textContent = 'Digite os 6 últimos caracteres do chassi.'; return; }
+    out.className = '';
+    out.textContent = 'Conferindo…';
+    crypto.subtle.digest('SHA-256', new TextEncoder().encode('cvt-laudo:' + l.vin.slice(0, 11) + end)).then(function (d) {
+      var hash = Array.prototype.map.call(new Uint8Array(d), function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+      return fetch('/api/laudo?c=' + l.code, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ hash: hash }) });
+    }).then(function (r) {
+      if (r.status === 429) { out.textContent = 'Muitas tentativas neste laudo. Tente de novo daqui a 1 hora.'; return; }
+      if (!r.ok) throw new Error(r.status);
+      return r.json().then(function (j) {
+        out.className = j.ok ? 'ok' : 'bad';
+        out.textContent = j.ok ? 'Confere: este laudo é deste chassi.' : 'Não confere: este laudo é de outro carro. Veja se digitou certo, olhando o documento.';
+      });
+    }).catch(function () { out.textContent = 'Não foi possível conferir agora. Tente de novo em instantes.'; });
+  }
+
   function show(l) {
+    current = l;
+    $('vin').value = ''; $('vin-status').textContent = '';
+    $('vin-box').hidden = !l.vinCheck;
+    $('no-vin').hidden = !!l.vinCheck;
     $('code').textContent = l.code.slice(0, 4) + '-' + l.code.slice(4);
     $('when').textContent = 'Leitura feita em ' + date(l.at, true) + ' · código emitido em ' + date(l.createdAt) + ' · disponível até ' + date(l.expiresAt);
     var old = (Date.now() - l.at) / 864e5;
@@ -90,12 +116,13 @@
     $('result').hidden = true;
     status('Buscando o laudo…');
     fetch('/api/laudo?c=' + encodeURIComponent(code)).then(function (r) {
-      if (r.status === 404) { status('Não há laudo com este código. Confira as letras: ele pode ter sido apagado ou passado de 12 meses.'); return; }
+      if (r.status === 404) { status('Não há laudo com este código. Confira as letras: ele pode ter sido apagado, cancelado ou passado de 12 meses.'); return; }
       if (!r.ok) throw new Error(r.status);
       return r.json().then(function (l) { status(''); show(l); });
     }).catch(function () { status('Não foi possível consultar agora. Tente de novo em instantes.'); });
   }
 
+  $('vin-form').addEventListener('submit', checkVin);
   $('form').addEventListener('submit', function (e) {
     e.preventDefault();
     var c = $('c').value.trim();

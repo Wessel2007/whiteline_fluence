@@ -47,7 +47,9 @@ input::placeholder{color:var(--dim);font-weight:400}
 button{padding:14px 24px;border:0;border-radius:14px;background:var(--red);color:#fff;font:700 16px 'Archivo',sans-serif;cursor:pointer}
 button:hover{background:#c81e24}
 .code{font:700 clamp(28px,8vw,40px) var(--mono);letter-spacing:.06em;color:var(--fg);margin:0 0 6px}
-.old{color:#fac131}
+.old,.bad{color:#fac131}
+.ok{color:#4fd57f}
+.soon{padding:14px 18px;border:1px solid rgba(227,38,44,.6);border-radius:14px}
 dl{margin:0;border-top:1px solid var(--line)}
 dl div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 20px;padding:10px 0;border-bottom:1px solid var(--line)}
 dt{color:var(--dim)}
@@ -64,6 +66,7 @@ dd{margin:0;font-weight:600;text-align:right;overflow-wrap:anywhere}
   <div class="kicker">CVT Monitor WhiteLine · Laudo do câmbio</div>
   <h1>Conferir um laudo</h1>
   <p>Digite o código que está no PDF e compare os números e o chassi com o laudo que você recebeu.</p>
+  <p class="soon"><strong>Em breve.</strong> O laudo do câmbio ainda não foi lançado, então por enquanto não há laudos para conferir aqui. <a href="cvt-monitor.html#laudo">Veja o que vem aí</a>.</p>
   <form id="form">
     <input id="c" name="c" aria-label="Código do laudo" placeholder="K7Q2-XM9P" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false">
     <button type="submit">Conferir</button>
@@ -77,6 +80,15 @@ dd{margin:0;font-weight:600;text-align:right;overflow-wrap:anywhere}
       <p class="old" id="old" hidden></p>
       <p class="meta" id="when"></p>
     </div>
+    <div class="summary" id="vin-box" hidden>
+      <p><strong>É mesmo deste carro?</strong> Carros do mesmo modelo e ano têm o começo do chassi igual. Digite os 6 últimos caracteres, lendo no documento ou no carro, e não no PDF:</p>
+      <form id="vin-form">
+        <input id="vin" aria-label="6 últimos caracteres do chassi" placeholder="123456" maxlength="17" autocomplete="off" autocapitalize="characters" spellcheck="false">
+        <button type="submit">Conferir chassi</button>
+      </form>
+      <p id="vin-status" role="status"></p>
+    </div>
+    <p class="old" id="no-vin" hidden>Este carro não informou o chassi ao app. Sem ele, não dá para provar de qual carro é este laudo.</p>
     <div id="sections"></div>
     <h2>O que este laudo é, e o que não é</h2>
     <p>São leituras da central eletrônica e medições do app no dia do teste. Ele não aprova nem reprova o carro e <strong>não substitui a avaliação de um mecânico nem a vistoria cautelar</strong>. O código mostra que o laudo foi emitido pelo app com estes números; ele não garante o estado do carro hoje.</p>
