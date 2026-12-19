@@ -425,6 +425,23 @@ button{font-family:inherit}
 .wl-who-nums b{display:block;font-weight:900;font-stretch:118%;font-size:clamp(24px,2.6vw,34px);letter-spacing:-.03em}
 .wl-who-nums span{font-size:13px;color:var(--dim)}
 
+/* Laudo do câmbio: tabela em duas linguagens (leigo e especialista) */
+.wl-laudo{margin:12px 0}
+.wl-laudo tbody th,.wl-laudo td,.wl-laudo thead th{text-align:left;vertical-align:top}
+.wl-laudo tbody th{color:var(--fg);font-weight:700}
+.wl-laudo td{color:var(--muted)}
+.wl-laudo td:last-child{color:var(--dim)}
+.wl-laudo thead th:first-child{width:20%}
+.wl-laudo-cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:20px;color:var(--muted);font-size:15px;line-height:1.5}
+.wl-laudo-cta>span{flex:1 1 260px}
+@media (max-width:640px){
+  .wl-laudo thead{display:none}
+  .wl-laudo table,.wl-laudo tbody,.wl-laudo tr,.wl-laudo tbody th,.wl-laudo td{display:block}
+  .wl-laudo tr{padding:14px;border-top:1px solid var(--line)}
+  .wl-laudo tbody th,.wl-laudo tbody td{padding:0;border:0;font-size:15px}
+  .wl-laudo tbody td:last-child{margin-top:4px;font-size:13.5px}
+}
+
 /* FAQ */
 .wl-faq{display:flex;flex-direction:column;border-top:1px solid var(--line)}
 .wl-faq details{border-bottom:1px solid var(--line)}
@@ -576,6 +593,7 @@ body:has(.wl-pop[open]){overflow:hidden}
       <a href="#telas">O app</a>
       <a href="#compat">Compatível</a>
       <a href="#comparar">Comparar</a>
+      <a href="#laudo">Laudo</a>
       <a href="#preco">Preço</a>
       <a href="#faq">Dúvidas</a>
       <a href="cvt-monitor-novidades.html">Novidades</a>
@@ -827,11 +845,54 @@ body:has(.wl-pop[open]){overflow:hidden}
     </div>
   </section>
 
-  <!-- 06 PREÇO -->
+  <!-- 06 LAUDO DO CÂMBIO (em breve). No lançamento: tirar os "em breve", pôr o preço dos pacotes e um laudo de exemplo.
+       O app abre esta seção por cvt-monitor.html#laudo: não mudar o id. -->
+  <section class="wl-sec" id="laudo" aria-labelledby="laudo-t">
+    <div class="wl-sec-head">
+      <div data-reveal>
+        <span class="wl-num wl-mono">06 · Em breve</span>
+        <h2 class="wl-h2" id="laudo-t">Vai comprar um CVT usado? Leia o câmbio antes.</h2>
+      </div>
+      <p data-reveal>O <strong>laudo do câmbio</strong> é a próxima novidade do app. Você pluga o scanner no carro, dirige uns 15 minutos e recebe um PDF com o que as centrais têm gravado e com o comportamento do câmbio andando.</p>
+    </div>
+    <div class="wl-why">
+      <div data-reveal><span class="wl-mono">1 · Carro parado</span><b>O app lê a memória do carro.</b><p>Códigos de erro do motor e do câmbio, e há quantos km alguém apagou esses códigos. Se foi na semana da venda, vale perguntar o motivo ao vendedor.</p></div>
+      <div data-reveal><span class="wl-mono">2 · Test drive</span><b>Você dirige, a voz guia.</b><p>São uns 15 minutos: arrancadas leves, um trecho em velocidade constante e uma retomada, se for seguro. O app fala cada etapa e mede sozinho, sem você tocar no celular.</p></div>
+      <div data-reveal><span class="wl-mono">3 · Resultado</span><b>Um PDF que dá para conferir.</b><p>O laudo sai com um código. Quem recebe digita o código aqui no site e confere se os números e o chassi são aqueles mesmos. Se alguém mexer no PDF, a diferença aparece.</p></div>
+    </div>
+    <div class="wl-plans wl-laudo" data-reveal>
+      <h3 class="wl-plans-t">O que o laudo mostra</h3>
+      <table>
+        <caption style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">O que cada parte do laudo quer dizer, para leigos e para quem entende de câmbio</caption>
+        <thead><tr><th scope="col">Item</th><th scope="col">Em bom português</th><th scope="col">Para quem entende</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Códigos de erro</th><td>O carro já reclamou de algum defeito?</td><td>Confirmados, pendentes e permanentes do motor (modos 03, 07 e 0A) e os códigos da TCM, lidos antes e depois do test drive.</td></tr>
+          <tr><th scope="row">Memória apagada</th><td>Alguém limpou os erros há pouco tempo?</td><td>Distância e ciclos de aquecimento desde a limpeza (PIDs 31 e 30) e monitores de prontidão, quando o carro informa.</td></tr>
+          <tr><th scope="row">Fluido do câmbio</th><td>O quanto o óleo já trabalhou quente, na conta do próprio carro.</td><td>Contador de deterioração do CVTF gravado na TCM. Por enquanto, só no Sentra.</td></tr>
+          <tr><th scope="row">Temperatura</th><td>Até quantos graus o óleo chegou no teste.</td><td>Temperatura do fluido no início, no máximo e no fim, e o tempo acima de 90 °C.</td></tr>
+          <tr><th scope="row">Lockup</th><td>Em velocidade constante, o câmbio trava a ligação com o motor, como deveria?</td><td>Porcentagem do tempo com o conversor travado entre 50 e 70 km/h.</td></tr>
+          <tr><th scope="row">Giro no conversor</th><td>Quanto giro se perde entre o motor e o câmbio nas saídas.</td><td>Motor menos polia primária, em rpm, nas arrancadas e na retomada. Não mede o desgaste da correia.</td></tr>
+          <tr><th scope="row">Relação</th><td>O câmbio chega na “marcha” mais longa?</td><td>Menor relação alcançada, ao lado dos números de um carro conhecido do mesmo modelo, quando existe.</td></tr>
+        </tbody>
+      </table>
+      <p class="wl-plans-note">Cada linha diz se o dado foi lido do carro, medido pelo app ou digitado por você. O que o scanner ou o carro não entregar sai como “não medido”.</p>
+    </div>
+    <div class="wl-why">
+      <div data-reveal><span class="wl-mono">Quanto custa</span><b>1 laudo já vem na licença.</b><p>Quem tem a chave do CVT Monitor, inclusive quem já comprou, ganha 1 laudo sem pagar nada a mais. Precisa de outros? Vão existir pacotes avulsos, pagos uma vez, sem mensalidade. O preço sai no lançamento.</p></div>
+      <div data-reveal><span class="wl-mono">Quando gasta</span><b>Só quando você emite o código.</b><p>Se a leitura falhar ou o scanner não servir, nada é descontado. O laudo emitido fica 12 meses no site para conferência e depois é apagado.</p></div>
+      <div data-reveal><span class="wl-mono">O que ele não é</span><b>Não aprova nem reprova o carro.</b><p>É uma leitura do dia do teste, para você negociar com mais informação. Não substitui um mecânico de confiança nem a vistoria cautelar, e carro de outra pessoa só se testa com a autorização do dono.</p></div>
+    </div>
+    <div class="wl-laudo-cta" data-reveal>
+      <a class="wl-btn wl-btn-red" href="https://ig.me/m/whitelinefluence" target="_blank" rel="noopener">Quero saber quando abrir <span class="wl-arrow" aria-hidden="true">→</span></a>
+      <span>Me chama no direct do Instagram que eu te aviso. Ainda não dá para usar nem para comprar o laudo.</span>
+    </div>
+  </section>
+
+  <!-- 07 PREÇO -->
   <section class="wl-sec" id="preco" aria-labelledby="preco-t">
     <div class="wl-sec-head">
       <div data-reveal>
-        <span class="wl-num wl-mono">06 · Preço</span>
+        <span class="wl-num wl-mono">07 · Preço</span>
         <h2 class="wl-h2" id="preco-t">Paga uma vez, usa para sempre.</h2>
       </div>
       <p data-reveal>Sem mensalidade e sem anúncio. Compare com o que custa cuidar do câmbio depois que o calor já fez o estrago.</p>
@@ -859,6 +920,7 @@ body:has(.wl-pop[open]){overflow:hidden}
           <tr><td>Códigos de erro explicados em português</td><td class="n">Não</td><td class="c-full y">Sim</td></tr>
           <tr><td>Histórico mensal e de viagens</td><td class="n">Não</td><td class="c-full y">Sim</td></tr>
           <tr><td>0 a 100 km/h e retomada</td><td class="n">Não</td><td class="c-full y">Sim</td></tr>
+          <tr><td>Laudo do câmbio em PDF, para avaliar um usado (<a href="#laudo" style="text-decoration:underline;text-underline-offset:4px">em breve</a>)</td><td class="n">Não</td><td class="c-full y">1 incluso</td></tr>
           <tr><td>Painel e alertas do seu jeito</td><td class="n">Não</td><td class="c-full y">Sim</td></tr>
           <tr><td>Atualizações e novos carros</td><td class="n">—</td><td class="c-full y">Sim</td></tr>
           <tr><td>Até 2 celulares e troca pelo app</td><td class="n">—</td><td class="c-full y">Sim</td></tr>
@@ -906,7 +968,7 @@ body:has(.wl-pop[open]){overflow:hidden}
         <span class="wl-mono">Luiz · @whitelinefluence</span>
       </div>
       <div data-reveal>
-        <span class="wl-num wl-mono">07 · Quem fez</span>
+        <span class="wl-num wl-mono">08 · Quem fez</span>
         <blockquote id="quem-t" style="margin-top:14px">“Fiz o app que eu queria ter no meu Fluence. Cada leitura foi conferida no meu carro antes de chegar no seu.”</blockquote>
         <p>Sou o Luiz, do canal Whiteline Fluence. Ando de Fluence GT Line todo dia e a pergunta que mais recebo é sobre o câmbio CVT. O CVT Monitor é a resposta prática: em vez de adivinhar, você vê.</p>
         <div class="wl-who-nums">
@@ -918,11 +980,11 @@ body:has(.wl-pop[open]){overflow:hidden}
     </div>
   </section>
 
-  <!-- 08 FAQ -->
+  <!-- 09 FAQ -->
   <section class="wl-sec" id="faq" aria-labelledby="faq-t">
     <div class="wl-sec-head">
       <div data-reveal>
-        <span class="wl-num wl-mono">08 · Dúvidas</span>
+        <span class="wl-num wl-mono">09 · Dúvidas</span>
         <h2 class="wl-h2" id="faq-t">Perguntas frequentes.</h2>
       </div>
       <p data-reveal>Ficou alguma? Me chama no direct do <a href="https://ig.me/m/whitelinefluence" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:4px">Instagram</a>.</p>
@@ -934,6 +996,7 @@ body:has(.wl-pop[open]){overflow:hidden}
       <details><summary>Funciona no iPhone?</summary><p>Não. Por enquanto o CVT Monitor é só para Android 8 ou mais novo.</p></details>
       <details><summary>O app mexe em alguma coisa no carro?</summary><p>Não. Ele só lê os dados que o módulo do câmbio e o do motor já informam. O app não tem nenhuma função que grave algo nas centrais: não dá para apagar, zerar ou ajustar nada, nem sem querer.</p></details>
       <details><summary>O app apaga os códigos de erro?</summary><p>Não. Ele lê os códigos do câmbio e do motor e explica cada um em português, mas não apaga. Apagar sem resolver a causa só esconde o problema: isso fica com a oficina, depois do conserto.</p></details>
+      <details><summary>O que é o laudo do câmbio? Já dá para usar?</summary><p>Ainda não: ele está em teste e abre em breve. É um PDF com os códigos de erro, o sinal de memória apagada, o contador do fluido (no Sentra) e as medidas de um test drive de uns 15 minutos, para quem vai comprar ou vender um CVT usado. A licença já vem com 1 laudo, inclusive para quem já comprou. Veja <a href="#laudo" style="text-decoration:underline;text-underline-offset:4px">como vai funcionar</a>.</p></details>
       <details><summary>Qual a diferença para o CVTz50?</summary><p>O CVTz50 foi feito para a Nissan Murano, com suporte só parcial a outros carros, e o Fluence e o Sentra não aparecem na lista do site dele. O CVT Monitor é calibrado para o Fluence, o Lancer e o Sentra, em português, só lê dados e explica cada código de erro. Veja a <a href="#comparar" style="text-decoration:underline;text-underline-offset:4px">comparação completa</a>.</p></details>
       <details><summary>Precisa de internet?</summary><p>Só uma vez, para ativar a chave. Depois disso o app funciona totalmente offline, inclusive na estrada sem sinal.</p></details>
       <details data-lote="aberto"><summary><span>Como funciona o preço dos <span data-lote-total>100</span> primeiros?</span></summary><p>As <span data-lote-total>100</span> primeiras licenças vendidas saem por R$ <span data-preco-lote>39,90</span>. Quando elas acabam, o preço passa para R$ <span data-preco-depois>49,90</span>. Depois do lançamento, a seção de preço mostra quantas ainda restam, contadas direto das vendas confirmadas.</p></details>
