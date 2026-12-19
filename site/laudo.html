@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conferir laudo do câmbio · CVT Monitor</title>
+<meta name="description" content="Confira se um laudo do câmbio foi emitido pelo app CVT Monitor WhiteLine e compare os números com o PDF.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://whitelinefluence.com/laudo.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b0c;--bg2:#141416;--fg:#f4f3f1;--red:#e3262c;--red-hi:#ff3b3f;--line:rgba(244,243,241,.12);--muted:rgba(244,243,241,.78);--dim:rgba(244,243,241,.55);--mono:'JetBrains Mono',ui-monospace,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:'Archivo',system-ui,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.65}
+a{color:var(--fg);text-decoration:underline;text-decoration-color:rgba(227,38,44,.7);text-underline-offset:3px}
+a:hover{color:var(--red-hi)}
+::selection{background:var(--red);color:#fff}
+:focus-visible{outline:2px solid var(--red-hi);outline-offset:3px}
+.nav{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px clamp(16px,4vw,48px);background:rgba(11,11,12,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.07)}
+.nav a{text-decoration:none;font-weight:600;font-size:15px}
+.brand{font-weight:900;font-stretch:125%;letter-spacing:.02em}
+.brand span{color:var(--red)}
+main{max-width:760px;margin:0 auto;padding:clamp(32px,6vw,72px) 16px 40px}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+h1{font-size:clamp(34px,7vw,56px);line-height:1.05;font-weight:900;font-stretch:110%;margin:10px 0 14px;letter-spacing:-.01em}
+h2{font-size:21px;line-height:1.3;margin:44px 0 10px;font-weight:800}
+h2 .n{font-family:var(--mono);font-size:13px;color:var(--red);margin-right:10px;vertical-align:2px}
+p,li{color:var(--muted);font-size:16px}
+ul{padding-left:20px}
+li{margin:6px 0}
+strong{color:var(--fg)}
+.summary{margin:26px 0 8px;padding:20px 22px;border:1px solid var(--line);border-radius:18px;background:var(--bg2)}
+.summary p{margin:0 0 8px}
+.summary ul{margin:0}
+.meta{font-family:var(--mono);font-size:12px;color:var(--dim)}
+footer{max-width:760px;margin:0 auto;padding:32px 16px 48px;border-top:1px solid rgba(244,243,241,.08);display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;font-size:14px}
+footer a{text-decoration:none;font-weight:600}
+form{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 8px}
+input{flex:1 1 200px;min-width:0;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--bg2);color:var(--fg);font:700 18px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+input::placeholder{color:var(--dim);font-weight:400}
+button{padding:14px 24px;border:0;border-radius:14px;background:var(--red);color:#fff;font:700 16px 'Archivo',sans-serif;cursor:pointer}
+button:hover{background:#c81e24}
+.code{font:700 clamp(28px,8vw,40px) var(--mono);letter-spacing:.06em;color:var(--fg);margin:0 0 6px}
+.old{color:#fac131}
+dl{margin:0;border-top:1px solid var(--line)}
+dl div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 20px;padding:10px 0;border-bottom:1px solid var(--line)}
+dt{color:var(--dim)}
+dd{margin:0;font-weight:600;text-align:right;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <a class="brand" href="cvt-monitor.html">CVT <span>MONITOR</span></a>
+  <a href="cvt-monitor.html">← Voltar para o app</a>
+</nav>
+
+<main>
+  <div class="kicker">CVT Monitor WhiteLine · Laudo do câmbio</div>
+  <h1>Conferir um laudo</h1>
+  <p>Digite o código que está no PDF e compare os números e o chassi com o laudo que você recebeu.</p>
+  <form id="form">
+    <input id="c" name="c" aria-label="Código do laudo" placeholder="K7Q2-XM9P" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false">
+    <button type="submit">Conferir</button>
+  </form>
+  <p id="status" role="status"></p>
+
+  <div id="result" hidden>
+    <div class="summary">
+      <p class="code" id="code"></p>
+      <p>Emitido pelo app CVT Monitor. <strong>O chassi e os números do PDF têm que ser iguais aos desta página.</strong></p>
+      <p class="old" id="old" hidden></p>
+      <p class="meta" id="when"></p>
+    </div>
+    <div id="sections"></div>
+    <h2>O que este laudo é, e o que não é</h2>
+    <p>São leituras da central eletrônica e medições do app no dia do teste. Ele não aprova nem reprova o carro e <strong>não substitui a avaliação de um mecânico nem a vistoria cautelar</strong>. O código mostra que o laudo foi emitido pelo app com estes números; ele não garante o estado do carro hoje.</p>
+  </div>
+
+  <p style="margin-top:40px">É o dono do carro e quer tirar um laudo do ar? Mande o código no direct do Instagram <a href="https://www.instagram.com/whitelinefluence/" target="_blank" rel="noopener">@whitelinefluence</a>. Os laudos também são apagados sozinhos depois de 12 meses. Veja a <a href="cvt-monitor-privacidade.html">Política de Privacidade</a>.</p>
+  <noscript><p>Esta página precisa do JavaScript ligado para buscar o laudo.</p></noscript>
+</main>
+
+<footer>
+  <span class="meta">© 2026 Whiteline Fluence · CVT Monitor</span>
+  <span><a href="cvt-monitor-termos.html">Termos de uso</a> &nbsp;·&nbsp; <a href="cvt-monitor-privacidade.html">Privacidade</a></span>
+</footer>
+<script src="laudo.js"></script>
+</body>
+</html>
