@@ -1,6 +1,6 @@
 {
-  "versionCode": 24,
-  "versionName": "1.5.2",
-  "notas": "Ajuste na ferramenta que o suporte usa para calibrar carros novos. Traz também os testes com Kicks, Versa, March, Duster, Captur e Oroch 1.6 CVT. Instale por cima: a chave continua.",
+  "versionCode": 25,
+  "versionName": "1.5.3",
+  "notas": "Correções: a temperatura do câmbio não fica mais parada na tela quando o carro é desligado, e a estimativa de desgaste do fluido ficou mais confiável. Instale por cima: a chave continua.",
   "url": "https://whitelinefluence.com/cvt-monitor-novidades.html?utm_source=app-atualizacao"
 }
