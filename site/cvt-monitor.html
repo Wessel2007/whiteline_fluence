@@ -99,11 +99,12 @@ button{font-family:inherit}
 .wl-facts{display:flex;flex-wrap:wrap;gap:8px 18px;margin:22px 0 0;padding:0;list-style:none;font-size:14px;color:var(--muted)}
 .wl-facts li{display:flex;align-items:center;gap:8px}
 .wl-facts li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--red)}
-.wl-price-chip{display:inline-flex;align-items:baseline;gap:10px;margin-top:28px;padding:10px 18px 10px 14px;border:1px solid var(--line);border-radius:14px;background:rgba(244,243,241,.03)}
+.wl-price-chip{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-top:28px;padding:10px 18px 10px 14px;border:1px solid var(--line);border-radius:14px;background:rgba(244,243,241,.03)}
 .wl-price-chip b{font-weight:900;font-stretch:115%;font-size:26px;letter-spacing:-.02em}
 .wl-price-chip s{color:var(--dim);font-size:14px}
 .wl-price-chip .wl-mono{color:var(--red-hi)}
 .wl-price-chip .wl-chip-left{font-size:13px;color:var(--muted)}
+.wl-price-chip>*{white-space:nowrap}
 
 .wl-hero-art{position:relative;display:flex;justify-content:center;padding:20px 0 40px}
 .wl-bubble{position:absolute;z-index:3;max-width:250px;padding:14px 16px;border-radius:18px;background:rgba(22,24,26,.92);border:1px solid rgba(255,255,255,.1);box-shadow:0 20px 50px rgba(0,0,0,.5);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:14px;line-height:1.4}
@@ -618,10 +619,10 @@ body:has(.wl-pop[open]){overflow:hidden}
         <a class="wl-btn" href="#gratis">Baixar o app grátis <span class="wl-arrow" aria-hidden="true">↓</span></a>
       </div>
       <div class="wl-price-chip" data-show-price>
-        <span class="wl-mono" data-lote="aberto">Os <span data-lote-total>100</span> primeiros</span><span class="wl-mono" data-lote="esgotado" hidden>Pagamento único</span>
+        <span class="wl-mono" data-lote="aberto">Lançamento até <span data-lote-ate>28/02</span></span><span class="wl-mono" data-lote="esgotado" hidden>Pagamento único</span>
         <b>R$ <span data-preco>39,90</span></b>
         <s data-preco-depois-wrap>R$ <span data-preco-depois>49,90</span></s>
-        <span class="wl-chip-left" data-lote-count-wrap hidden>· restam <span data-lote-restam></span></span>
+        <span class="wl-chip-left" data-lote-count-wrap hidden>· <span data-lote-dias></span></span>
       </div>
       <ul class="wl-facts">
         <li>Pagamento único</li>
@@ -958,16 +959,15 @@ body:has(.wl-pop[open]){overflow:hidden}
     </div>
     <div class="wl-buy">
       <div class="wl-buy-card" data-reveal>
-        <span class="wl-mono" data-lote="aberto">Lote de lançamento · <span data-lote-total>100</span> licenças</span>
+        <span class="wl-mono" data-lote="aberto">Preço de lançamento · até <span data-lote-ate>28/02</span></span>
         <span class="wl-mono" data-lote="esgotado" hidden>Licença vitalícia</span>
         <div class="wl-buy-price">
           <b>R$ <span data-preco>39,90</span></b>
-          <span data-preco-depois-wrap>Preço só para as <span data-lote-total>100</span> primeiras.<br>Depois passa para R$ <span data-preco-depois>49,90</span>.</span>
+          <span data-preco-depois-wrap>Preço de lançamento até <span data-lote-ate-longo>28 de fevereiro de 2027</span>.<br>Depois passa para R$ <span data-preco-depois>49,90</span>.</span>
           <span data-lote="esgotado" hidden>Pagamento único.<br>Sem mensalidade.</span>
         </div>
         <div class="wl-lote" data-lote-count-wrap hidden>
-          <div class="wl-lote-top"><span>Restam <b data-lote-restam></b> de <span data-lote-total>100</span></span><span class="wl-mono">Ao vivo</span></div>
-          <i><b data-lote-bar></b></i>
+          <div class="wl-lote-top"><span>Preço de lançamento: <b data-lote-dias></b></span><span class="wl-mono">Até <span data-lote-ate>28/02</span></span></div>
         </div>
         <ul>
           <li>Licença vitalícia, com todas as atualizações</li>
@@ -1031,7 +1031,7 @@ body:has(.wl-pop[open]){overflow:hidden}
       <details><summary>E se eu pedir reembolso do laudo?</summary><p>Você tem 7 dias para desistir da compra. Os laudos ainda não usados são retirados, e os emitidos com aquela compra deixam de valer na página de conferência: quem conferir o código vê que o laudo foi cancelado.</p></details>
       <details><summary>Qual a diferença para o CVTz50?</summary><p>O CVTz50 foi feito para a Nissan Murano, com suporte só parcial a outros carros, e o Fluence e o Sentra não aparecem na lista do site dele. O CVT Monitor é calibrado para o Fluence, o Lancer e o Sentra, em português, só lê dados e explica cada código de erro. Veja a <a href="#comparar" style="text-decoration:underline;text-underline-offset:4px">comparação completa</a>.</p></details>
       <details><summary>Precisa de internet?</summary><p>Só uma vez, para ativar a chave. Depois disso o app funciona totalmente offline, inclusive na estrada sem sinal.</p></details>
-      <details data-lote="aberto"><summary><span>Como funciona o preço dos <span data-lote-total>100</span> primeiros?</span></summary><p>As <span data-lote-total>100</span> primeiras licenças vendidas saem por R$ <span data-preco-lote>39,90</span>. Quando elas acabam, o preço passa para R$ <span data-preco-depois>49,90</span>. Depois do lançamento, a seção de preço mostra quantas ainda restam, contadas direto das vendas confirmadas.</p></details>
+      <details data-lote="aberto"><summary><span>Até quando vale o preço de lançamento?</span></summary><p>Toda licença comprada até <span data-lote-ate-longo>28 de fevereiro de 2027</span> sai por R$ <span data-preco-lote>39,90</span>. A partir de <span data-lote-depois-dia>1º de março</span>, o preço passa para R$ <span data-preco-depois>49,90</span>. Quem já comprou não paga nada a mais: a licença é vitalícia e as atualizações continuam incluídas.</p></details>
       <details><summary>Posso usar em mais de um celular?</summary><p>Sim, em até 2 celulares ao mesmo tempo. Se trocar de aparelho, você mesmo libera o antigo pelo app e ativa no novo.</p></details>
       <details><summary>Como instalo? Por que não está na Play Store?</summary><p>O app é instalado pelo arquivo (APK) baixado aqui no site, e o passo a passo aparece junto com o download. Vender direto, sem a loja no meio, é o que permite o pagamento único com licença vitalícia.</p></details>
       <details><summary>E se não funcionar no meu carro?</summary><p>Primeiro, teste de graça: o modo de teste mostra se o scanner conecta e se os dados chegam. Se mesmo assim você comprar e não der certo, você tem 7 dias para pedir o dinheiro de volta.</p></details>
@@ -1076,17 +1076,16 @@ body:has(.wl-pop[open]){overflow:hidden}
   <dialog class="wl-pop" data-pop aria-labelledby="pop-t">
     <div class="wl-pop-in">
       <button type="button" class="wl-pop-x" data-pop-close aria-label="Fechar">×</button>
-      <span class="wl-mono" data-lote="aberto">Lote de lançamento</span>
+      <span class="wl-mono" data-lote="aberto">Preço de lançamento</span>
       <span class="wl-mono" data-lote="esgotado" hidden>CVT Monitor</span>
-      <h2 id="pop-t"><span data-lote="aberto">Os <span data-lote-total>100</span> primeiros pagam menos.</span><span data-lote="esgotado" hidden>Seu câmbio no celular, para sempre.</span></h2>
+      <h2 id="pop-t"><span data-lote="aberto">Até <span data-lote-ate>28/02</span>, você paga menos.</span><span data-lote="esgotado" hidden>Seu câmbio no celular, para sempre.</span></h2>
       <div class="wl-pop-price">
         <b>R$ <span data-preco>39,90</span></b>
         <s data-preco-depois-wrap>R$ <span data-preco-depois>49,90</span></s>
       </div>
-      <p><span data-lote="aberto">Quando as <span data-lote-total>100</span> licenças do lote acabarem, o preço sobe. </span><strong>Pagamento único, licença vitalícia</strong> e 7 dias de garantia.</p>
+      <p><span data-lote="aberto">Em <span data-lote-depois-dia>1º de março</span> o preço sobe. </span><strong>Pagamento único, licença vitalícia</strong> e 7 dias de garantia.</p>
       <div class="wl-lote" data-lote-count-wrap hidden>
-        <div class="wl-lote-top"><span>Restam <b data-lote-restam></b> de <span data-lote-total>100</span></span><span class="wl-mono">Ao vivo</span></div>
-        <i><b data-lote-bar></b></i>
+        <div class="wl-lote-top"><span>Preço de lançamento: <b data-lote-dias></b></span><span class="wl-mono">Até <span data-lote-ate>28/02</span></span></div>
       </div>
       <a class="wl-btn wl-btn-red" href="#preco" data-cta>Me avise no lançamento <span class="wl-arrow" aria-hidden="true">→</span></a>
       <span class="wl-pop-fine" data-only="pre">Abre o direct do Instagram com a mensagem pronta. Eu te aviso no dia em que abrir.</span>
