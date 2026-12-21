@@ -55,7 +55,7 @@ footer a{text-decoration:none;font-weight:600}
 <main>
   <div class="kicker">CVT Monitor WhiteLine · Versão 3</div>
   <h1>Política de Privacidade</h1>
-  <p class="meta">Última atualização: 19 de dezembro de 2026</p>
+  <p class="meta">Última atualização: 20 de dezembro de 2026 (pacotes de laudos)</p>
 
   <div class="summary">
     <p><strong>Resumo</strong></p>
@@ -99,6 +99,7 @@ footer a{text-decoration:none;font-weight:600}
       <thead><tr><th>Dado</th><th>De onde vem</th><th>Para quê</th><th>Por quanto tempo</th></tr></thead>
       <tbody>
         <tr><td>E-mail da compra</td><td>Cakto, quando a compra é aprovada</td><td>Enviar a chave e reenviar se você perder</td><td>Enquanto a chave existir, ou até você pedir a exclusão</td></tr>
+        <tr><td>Compra de laudos</td><td>Cakto, quando a compra de um pacote é aprovada; o app, quando você compra pelo botão dele (um código temporário liga a compra à sua chave)</td><td>Pôr os laudos na chave certa, enviar o código de laudos por e-mail e tratar reembolso e chargeback. O e-mail da compra também é usado para achar a sua licença, se você comprar com o mesmo e-mail</td><td>O pedido fica enquanto a chave existir; o e-mail, até você pedir a exclusão. O código temporário do app é apagado em até 30 dias</td></tr>
         <tr><td>Número do pedido</td><td>Cakto</td><td>Não gerar duas chaves para a mesma compra e cancelar a chave em caso de reembolso</td><td>Enquanto a chave existir</td></tr>
         <tr><td>Código do aparelho</td><td>App, na ativação</td><td>Limitar a chave a 2 celulares e permitir a troca de aparelho</td><td>Enquanto a chave existir</td></tr>
         <tr><td>Modelo do celular (ex.: "Samsung Galaxy A54")</td><td>App, na ativação</td><td>Mostrar quais celulares estão usando a chave, na hora de trocar</td><td>Enquanto a chave existir</td></tr>
@@ -111,7 +112,6 @@ footer a{text-decoration:none;font-weight:600}
   </div>
   <p>O <strong>código do aparelho</strong> é gerado a partir do identificador do Android com uma função de hash. Ele não é o número do celular, não é o IMEI e não permite descobrir quem é você.</p>
   <p>O <strong>relatório de suporte</strong> tem o que você escreveu, a versão do app e do Android, o modelo do celular, a sua chave de acesso, o código do aparelho, o nome e o endereço Bluetooth do scanner, os dados técnicos da conexão com o carro (respostas das centrais, temperaturas, rotação, velocidade, códigos de erro) e o registro técnico dos últimos dias. O chassi vai sem o número de série. Ele <strong>não tem</strong> o seu nome, a sua localização, contatos ou fotos. Antes de enviar, o app mostra o que vai no relatório.</p>
-  <p>O laudo do câmbio <strong>ainda não foi lançado</strong>: o que esta política diz sobre ele passa a valer no lançamento.</p>
   <p>O <strong>laudo do câmbio</strong> enviado ao servidor tem o modelo do carro, o chassi <strong>sem os 6 últimos caracteres</strong>, a quilometragem digitada, a data, os códigos de erro e os números do test drive (distância, tempo, temperaturas e medidas do câmbio). Vai também um código embaralhado (hash) do chassi, que o servidor guarda cifrado e usa só para responder se um chassi digitado na página é o deste laudo: ele não mostra o chassi a ninguém. O laudo <strong>não tem</strong> o seu nome, o nome que você deu ao carro, a placa, o trajeto nem a localização. <strong>Quem tiver o código vê esse resumo</strong> na página de verificação, que não mostra quem emitiu. No servidor, o laudo fica ligado à sua chave de acesso e ao código do aparelho.</p>
   <p>O seu nome chega com a compra só para personalizar o e-mail da chave e <strong>não é guardado</strong> no servidor. Os dados de pagamento (cartão, Pix, CPF, endereço) ficam com a Cakto e <strong>nunca chegam até nós</strong>.</p>
 
@@ -130,7 +130,7 @@ footer a{text-decoration:none;font-weight:600}
     <li><strong>Cakto:</strong> processa o pagamento e nos avisa da compra, do reembolso ou do chargeback. Ela tem a própria política de privacidade.</li>
     <li><strong>Cloudflare:</strong> hospeda o servidor e o banco de dados das licenças, dos relatórios de suporte e dos laudos.</li>
     <li><strong>Vercel:</strong> hospeda o nosso site, inclusive a página de verificação dos laudos.</li>
-    <li><strong>Resend:</strong> envia o e-mail com a chave.</li>
+    <li><strong>Resend:</strong> envia o e-mail com a chave e com os laudos comprados.</li>
   </ul>
   <p>A Cloudflare, a Vercel e a Resend podem processar dados fora do Brasil, inclusive nos Estados Unidos. Essa transferência é feita para cumprir o contrato com você e segue as garantias que esses fornecedores oferecem (art. 33 da LGPD).</p>
   <p>Também podemos fornecer dados quando uma lei ou ordem judicial obrigar.</p>

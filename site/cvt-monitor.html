@@ -845,15 +845,20 @@ body:has(.wl-pop[open]){overflow:hidden}
     </div>
   </section>
 
-  <!-- 06 LAUDO DO CÂMBIO (em breve). No lançamento: tirar os "em breve", pôr o preço dos pacotes e um laudo de exemplo.
+  <!-- 06 LAUDO DO CÂMBIO (lançado em 20/12/2026, app 1.5.0). Pacotes na Cakto: 1 = eguhxut, 3 = 334xix4, 5 = 3d2yzeg.
        O app abre esta seção por cvt-monitor.html#laudo: não mudar o id. -->
   <section class="wl-sec" id="laudo" aria-labelledby="laudo-t">
     <div class="wl-sec-head">
       <div data-reveal>
-        <span class="wl-num wl-mono">06 · Em breve</span>
-        <h2 class="wl-h2" id="laudo-t">Vai comprar um CVT usado? Leia o câmbio antes.</h2>
+        <span class="wl-num wl-mono">06 · Novo · Laudo do câmbio</span>
+        <h2 class="wl-h2" id="laudo-t">Vai comprar um CVT usado? Leia o câmbio antes de pagar.</h2>
       </div>
-      <p data-reveal>O <strong>laudo do câmbio</strong> é a próxima novidade do app. Você pluga o scanner no carro, dirige uns 15 minutos e recebe um PDF com o que as centrais têm gravado e com o comportamento do câmbio andando.</p>
+      <p data-reveal>Por fora, um câmbio CVT cansado parece igual a um bom. O <strong>laudo do câmbio</strong> mostra o que não aparece no test drive comum: você pluga o scanner, dirige uns 15 minutos guiado por voz e recebe um PDF com o que as centrais do carro têm gravado e com o comportamento do câmbio andando.</p>
+    </div>
+    <div class="wl-why">
+      <div data-reveal><span class="wl-mono">Para quem compra</span><b>Saber antes de pagar.</b><p>Se o carro já registrou defeito, se alguém apagou os códigos na semana da venda e como o câmbio se comporta andando. Um câmbio danificado pode passar de R$ 15 mil no conserto: o laudo sai por menos de R$ 25.</p></div>
+      <div data-reveal><span class="wl-mono">Para negociar</span><b>Argumento na mão.</b><p>Câmbio sem códigos e com o lockup travando como deve é um carro mais tranquilo. Óleo que nunca foi trocado, código pendente ou memória apagada há pouco viram desconto, ou o sinal para procurar outro.</p></div>
+      <div data-reveal><span class="wl-mono">Para quem vende</span><b>Mostre que não tem nada a esconder.</b><p>Mande o PDF para o interessado. Ele confere o código aqui no site e vê que os números são os mesmos que o app mediu. Vende mais rápido, sem discussão sobre o câmbio.</p></div>
     </div>
     <div class="wl-why">
       <div data-reveal><span class="wl-mono">1 · Carro parado</span><b>O app lê a memória do carro.</b><p>Códigos de erro do motor e do câmbio, e há quantos km alguém apagou esses códigos. Se foi na semana da venda, vale perguntar o motivo ao vendedor.</p></div>
@@ -877,18 +882,37 @@ body:has(.wl-pop[open]){overflow:hidden}
       </table>
       <p class="wl-plans-note">Cada linha diz se o dado foi lido do carro, medido pelo app ou digitado por você. O que o scanner ou o carro não entregar sai como “não medido”.</p>
     </div>
+    <div class="wl-plans wl-laudo" data-reveal>
+      <h3 class="wl-plans-t">Exemplo real: Renault Fluence 2.0, cerca de 127 mil km</h3>
+      <table>
+        <caption style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Números de um laudo real de um Fluence do canal, sem chassi, sem placa e sem o código de verificação</caption>
+        <thead><tr><th scope="col">Item</th><th scope="col">Resultado</th><th scope="col">Como ler</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Códigos de erro</th><td>Nenhum no motor e no câmbio, antes e depois do test drive</td><td>Sem códigos não quer dizer sem problemas, mas é o primeiro bom sinal.</td></tr>
+          <tr><th scope="row">Memória apagada</th><td>Há 10.405 km</td><td>Ninguém limpou os códigos às vésperas da venda: a lista acima cobre esse período todo.</td></tr>
+          <tr><th scope="row">Test drive</th><td>5,2 km em 7 minutos</td><td>Arrancadas, velocidade constante e uma retomada, com a voz guiando.</td></tr>
+          <tr><th scope="row">Óleo do câmbio</th><td>De 42 a 54 °C</td><td>O câmbio não foi testado quente: o laudo avisa isso em vez de esconder.</td></tr>
+          <tr><th scope="row">Lockup</th><td>Travado em 100% da velocidade constante</td><td>O conversor de torque trava a ligação com o motor, como deveria.</td></tr>
+          <tr><th scope="row">Giro no conversor</th><td>365 rpm nas arrancadas, 604 rpm na retomada</td><td>Normal nas saídas, e maior quanto mais forte a aceleração.</td></tr>
+          <tr><th scope="row">Relação</th><td>Mínima de 0,39</td><td>O câmbio chega na “marcha” mais longa.</td></tr>
+        </tbody>
+      </table>
+      <p class="wl-plans-note">Dados de um laudo de verdade, feito no Fluence do canal em 19/12/2026. No exemplo ficam de fora o chassi, a placa e o código de verificação. No PDF de verdade o chassi sai mascarado (os 6 últimos caracteres escondidos) e o comprador confere os 6 finais aqui no site.</p>
+    </div>
+    <div class="wl-why" id="laudo-precos">
+      <div data-reveal><span class="wl-mono">1 laudo</span><b>R$ 24,90</b><p>Para avaliar o carro que você já escolheu.</p><a class="wl-btn wl-btn-red" href="https://pay.cakto.com.br/eguhxut" target="_blank" rel="noopener">Comprar 1 laudo <span class="wl-arrow" aria-hidden="true">→</span></a></div>
+      <div data-reveal><span class="wl-mono">3 laudos · mais escolhido</span><b>R$ 59,90</b><p>R$ 19,97 cada. Para comparar os carros que você está olhando antes de fechar.</p><a class="wl-btn wl-btn-red" href="https://pay.cakto.com.br/334xix4" target="_blank" rel="noopener">Comprar 3 laudos <span class="wl-arrow" aria-hidden="true">→</span></a></div>
+      <div data-reveal><span class="wl-mono">5 laudos</span><b>R$ 89,90</b><p>R$ 17,98 cada. Para quem avalia carros com frequência, como lojistas e mecânicos.</p><a class="wl-btn wl-btn-red" href="https://pay.cakto.com.br/3d2yzeg" target="_blank" rel="noopener">Comprar 5 laudos <span class="wl-arrow" aria-hidden="true">→</span></a></div>
+    </div>
+    <p class="wl-plans-note" data-reveal>Pagamento único, por Pix ou cartão, pela Cakto. <strong>Já tem a licença?</strong> Compre pelo app (Mais › Laudo do câmbio › Comprar laudos) ou com o mesmo e-mail da licença, e os laudos entram na sua chave. <strong>Não tem?</strong> Chega por e-mail um código de laudos (LAU-XXXX-XXXX) para ativar no app, no mesmo lugar da chave. Precisa de um celular Android e de um scanner OBD2 Bluetooth (<a href="#scanner" style="text-decoration:underline;text-underline-offset:4px">qual scanner</a>).</p>
     <div class="wl-why">
-      <div data-reveal><span class="wl-mono">Quanto custa</span><b>1 laudo já vem na licença.</b><p>Quem tem a chave do CVT Monitor, inclusive quem já comprou, ganha 1 laudo sem pagar nada a mais. Precisa de outros? Vão existir pacotes avulsos, pagos uma vez, sem mensalidade. O preço sai no lançamento.</p></div>
-      <div data-reveal><span class="wl-mono">Quando gasta</span><b>Só quando você emite o código.</b><p>Se a leitura falhar ou o scanner não servir, nada é descontado. O laudo emitido fica 12 meses no site para conferência e depois é apagado.</p></div>
+      <div data-reveal><span class="wl-mono">Para quem tem a licença</span><b>1 laudo já vem incluso.</b><p>Quem tem a chave do CVT Monitor, inclusive quem comprou antes do laudo existir, ganha 1 laudo sem pagar nada a mais. Os pacotes acima servem para os próximos.</p></div>
+      <div data-reveal><span class="wl-mono">Quando gasta</span><b>Só quando você emite o código.</b><p>Se a leitura falhar ou o scanner não servir, nada é descontado. O laudo emitido fica 12 meses no site para conferência e depois é apagado. Reembolso em até 7 dias: os laudos emitidos com a compra deixam de valer aqui.</p></div>
       <div data-reveal><span class="wl-mono">O que ele não é</span><b>Não aprova nem reprova o carro.</b><p>É uma leitura do dia do teste, para você negociar com mais informação. Não substitui um mecânico de confiança nem a vistoria cautelar, e carro de outra pessoa só se testa com a autorização do dono.</p></div>
     </div>
     <div class="wl-laudo-cta" data-reveal>
       <a class="wl-btn" href="laudo.html">Conferir um laudo <span class="wl-arrow" aria-hidden="true">→</span></a>
       <span>Recebeu o PDF de um laudo do câmbio? Digite o código na página de conferência e veja se ele é o original.</span>
-    </div>
-    <div class="wl-laudo-cta" data-reveal>
-      <a class="wl-btn wl-btn-red" href="https://ig.me/m/whitelinefluence" target="_blank" rel="noopener">Quero saber quando abrir <span class="wl-arrow" aria-hidden="true">→</span></a>
-      <span>Me chama no direct do Instagram que eu te aviso. Ainda não dá para usar nem para comprar o laudo.</span>
     </div>
   </section>
 
@@ -924,7 +948,7 @@ body:has(.wl-pop[open]){overflow:hidden}
           <tr><td>Códigos de erro explicados em português</td><td class="n">Não</td><td class="c-full y">Sim</td></tr>
           <tr><td>Histórico mensal e de viagens</td><td class="n">Não</td><td class="c-full y">Sim</td></tr>
           <tr><td>0 a 100 km/h e retomada</td><td class="n">Não</td><td class="c-full y">Sim</td></tr>
-          <tr><td>Laudo do câmbio em PDF, para avaliar um usado (<a href="#laudo" style="text-decoration:underline;text-underline-offset:4px">em breve</a>)</td><td class="n">Não</td><td class="c-full y">1 incluso</td></tr>
+          <tr><td><a href="#laudo" style="text-decoration:underline;text-underline-offset:4px">Laudo do câmbio em PDF</a>, para avaliar um usado</td><td class="n">Não</td><td class="c-full y">1 incluso</td></tr>
           <tr><td>Painel e alertas do seu jeito</td><td class="n">Não</td><td class="c-full y">Sim</td></tr>
           <tr><td>Atualizações e novos carros</td><td class="n">—</td><td class="c-full y">Sim</td></tr>
           <tr><td>Até 2 celulares e troca pelo app</td><td class="n">—</td><td class="c-full y">Sim</td></tr>
@@ -1000,7 +1024,9 @@ body:has(.wl-pop[open]){overflow:hidden}
       <details><summary>Funciona no iPhone?</summary><p>Não. Por enquanto o CVT Monitor é só para Android 8 ou mais novo.</p></details>
       <details><summary>O app mexe em alguma coisa no carro?</summary><p>Não. Ele só lê os dados que o módulo do câmbio e o do motor já informam. O app não tem nenhuma função que grave algo nas centrais: não dá para apagar, zerar ou ajustar nada, nem sem querer.</p></details>
       <details><summary>O app apaga os códigos de erro?</summary><p>Não. Ele lê os códigos do câmbio e do motor e explica cada um em português, mas não apaga. Apagar sem resolver a causa só esconde o problema: isso fica com a oficina, depois do conserto.</p></details>
-      <details><summary>O que é o laudo do câmbio? Já dá para usar?</summary><p>Ainda não: ele está em teste e abre em breve. É um PDF com os códigos de erro, o sinal de memória apagada, o contador do fluido (no Sentra) e as medidas de um test drive de uns 15 minutos, para quem vai comprar ou vender um CVT usado. A licença já vem com 1 laudo, inclusive para quem já comprou. Veja <a href="#laudo" style="text-decoration:underline;text-underline-offset:4px">como vai funcionar</a>.</p></details>
+      <details><summary>O que é o laudo do câmbio e quanto custa?</summary><p>É um PDF com os códigos de erro, o sinal de memória apagada, o contador do fluido (no Sentra) e as medidas de um test drive de uns 15 minutos, para quem vai comprar ou vender um CVT usado. Sai com um código que o comprador confere aqui no site. A licença já vem com 1 laudo, inclusive para quem comprou antes. Mais laudos: 1 por R$ 24,90, 3 por R$ 59,90 ou 5 por R$ 89,90. Veja <a href="#laudo" style="text-decoration:underline;text-underline-offset:4px">como funciona</a>.</p></details>
+      <details><summary>Comprei só laudos, sem a licença. Como uso?</summary><p>Chega por e-mail um código de laudos (LAU-XXXX-XXXX). Baixe o app, toque em “Tenho uma chave de acesso”, digite o código e toque em Ativar. O laudo fica liberado em Mais › Laudo do câmbio; o resto do app funciona como na versão gratuita. Se depois você comprar a licença, os laudos que sobraram passam para ela. Já tem a licença? Digite o código em Mais › Laudo do câmbio › Tenho um código de laudos.</p></details>
+      <details><summary>E se eu pedir reembolso do laudo?</summary><p>Você tem 7 dias para desistir da compra. Os laudos ainda não usados são retirados, e os emitidos com aquela compra deixam de valer na página de conferência: quem conferir o código vê que o laudo foi cancelado.</p></details>
       <details><summary>Qual a diferença para o CVTz50?</summary><p>O CVTz50 foi feito para a Nissan Murano, com suporte só parcial a outros carros, e o Fluence e o Sentra não aparecem na lista do site dele. O CVT Monitor é calibrado para o Fluence, o Lancer e o Sentra, em português, só lê dados e explica cada código de erro. Veja a <a href="#comparar" style="text-decoration:underline;text-underline-offset:4px">comparação completa</a>.</p></details>
       <details><summary>Precisa de internet?</summary><p>Só uma vez, para ativar a chave. Depois disso o app funciona totalmente offline, inclusive na estrada sem sinal.</p></details>
       <details data-lote="aberto"><summary><span>Como funciona o preço dos <span data-lote-total>100</span> primeiros?</span></summary><p>As <span data-lote-total>100</span> primeiras licenças vendidas saem por R$ <span data-preco-lote>39,90</span>. Quando elas acabam, o preço passa para R$ <span data-preco-depois>49,90</span>. Depois do lançamento, a seção de preço mostra quantas ainda restam, contadas direto das vendas confirmadas.</p></details>
