@@ -12,13 +12,14 @@
     caktoUrl: 'https://pay.cakto.com.br/cdm58z2',
 
     // Link do checkout da oferta com o preço cheio (precoDepois), usado quando o
-    // lote de lançamento esgota. Crie as duas ofertas no mesmo produto da Cakto.
+    // preço de lançamento acaba. Crie as duas ofertas no mesmo produto da Cakto.
     caktoUrlDepois: 'https://pay.cakto.com.br/7jkkqrz',
 
-    // Lote de lançamento: as primeiras N licenças saem por "preco"; depois, "precoDepois".
-    // O contador "restam X" vem de /api/vagas (vendas pagas na Cakto) e só aparece
-    // com as vendas abertas e as variáveis CAKTO_* configuradas na Vercel.
-    loteTotal: 100,
+    // Preço de lançamento: vale até o fim deste dia (horário de Brasília). No dia seguinte
+    // a página passa sozinha para "precoDepois" e o caktoUrlDepois. Até 20/12/2026 era
+    // por quantidade (as 100 primeiras, com o "restam X" de /api/vagas).
+    // Quando virar: desative a oferta cdm58z2 na Cakto (quem tem o link ainda compraria).
+    precoAte: '2027-02-28',
 
     // Link do APK para o teste grátis. Vazio = botão de download escondido.
     // Ex.: 'downloads/cvt-monitor.apk' (arquivo dentro de site/downloads/).
@@ -77,9 +78,24 @@
   $('[data-only="pre"]').forEach(function (el) { el.hidden = live; });
   $('[data-only="live"]').forEach(function (el) { el.hidden = !live; });
 
-  // restantes: null = ainda não sabemos (pré-lançamento ou /api/vagas sem resposta)
-  var lote = { total: CONFIG.loteTotal, restantes: null };
-  var esgotado = function () { return live && lote.restantes === 0; };
+  // Fim do preço de lançamento: meia-noite (Brasília, -03:00) do dia seguinte ao precoAte
+  var DIA = 24 * 60 * 60 * 1000;
+  var fimLote = CONFIG.precoAte ? Date.parse(CONFIG.precoAte + 'T00:00:00-03:00') + DIA : NaN;
+  var diasRestantes = function () { return Math.ceil((fimLote - Date.now()) / DIA); };
+  var esgotado = function () { return live && !isNaN(fimLote) && Date.now() >= fimLote; };
+  var MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+  var dataAte = (function () {
+    var p = (CONFIG.precoAte || '').split('-');
+    if (p.length !== 3) return { curta: '', longa: '', depois: '' };
+    var d = Number(p[2]), m = Number(p[1]) - 1, a = Number(p[0]);
+    var seg = new Date(Date.UTC(a, m, d + 1));
+    var dSeg = seg.getUTCDate();
+    return {
+      curta: (d < 10 ? '0' : '') + d + '/' + (m < 9 ? '0' : '') + (m + 1),
+      longa: d + ' de ' + MESES[m] + ' de ' + a,
+      depois: (dSeg === 1 ? '1º' : dSeg) + ' de ' + MESES[seg.getUTCMonth()],
+    };
+  })();
   var precoAtual = function () { return esgotado() && CONFIG.precoDepois ? CONFIG.precoDepois : CONFIG.preco; };
   // As UTMs de quem chegou na página (ex.: ?utm_source=app, do botão "Comprar a chave" do app)
   // seguem para o checkout, para a Cakto mostrar de onde veio cada venda.
@@ -100,20 +116,22 @@
 
   function aplicarPreco() {
     var esg = esgotado();
-    var temContador = live && lote.restantes != null && !esg;
+    var dias = diasRestantes();
+    var temContador = live && !isNaN(fimLote) && !esg;
     $('[data-preco]').forEach(function (el) { el.textContent = precoAtual(); });
     $('[data-preco-lote]').forEach(function (el) { el.textContent = CONFIG.preco; });
     $('[data-preco-depois]').forEach(function (el) { el.textContent = CONFIG.precoDepois; });
-    $('[data-lote-total]').forEach(function (el) { el.textContent = lote.total; });
-    // Sem preço cheio, não existe "lote": somem os textos de lote e o preço riscado
+    $('[data-lote-ate]').forEach(function (el) { el.textContent = dataAte.curta; });
+    $('[data-lote-ate-longo]').forEach(function (el) { el.textContent = dataAte.longa; });
+    $('[data-lote-depois-dia]').forEach(function (el) { el.textContent = dataAte.depois; });
+    // Sem preço cheio, não existe "lançamento": somem os textos dele e o preço riscado
     $('[data-preco-depois-wrap]').forEach(function (el) { el.hidden = !CONFIG.precoDepois || esg; });
     $('[data-lote="aberto"]').forEach(function (el) { el.hidden = !CONFIG.precoDepois || esg; });
     $('[data-lote="esgotado"]').forEach(function (el) { el.hidden = !!CONFIG.precoDepois && !esg; });
     $('[data-lote-count-wrap]').forEach(function (el) { el.hidden = !temContador; });
     if (temContador) {
-      $('[data-lote-restam]').forEach(function (el) { el.textContent = lote.restantes; });
-      $('[data-lote-bar]').forEach(function (el) {
-        el.style.width = Math.round((lote.total - lote.restantes) / lote.total * 100) + '%';
+      $('[data-lote-dias]').forEach(function (el) {
+        el.textContent = dias <= 1 ? 'último dia' : 'faltam ' + dias + ' dias';
       });
     }
     if (!live) return;
@@ -128,18 +146,6 @@
     });
   }
   aplicarPreco();
-
-  // Vendas abertas: busca quantas licenças do lote já foram pagas
-  if (live && CONFIG.precoDepois && lote.total > 0 && window.fetch) {
-    fetch('api/vagas', { headers: { Accept: 'application/json' } })
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (d) {
-        if (!d || !Number.isInteger(d.vendidos) || d.vendidos < 0) return;
-        lote.restantes = Math.max(0, lote.total - d.vendidos);
-        aplicarPreco();
-      })
-      .catch(function () { /* sem contador: a página segue sem o "restam X" */ });
-  }
 
   var dmUrl = 'https://ig.me/m/' + CONFIG.instagram;
 
