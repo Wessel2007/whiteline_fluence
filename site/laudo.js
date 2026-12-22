@@ -89,6 +89,14 @@
     $('no-vin').hidden = !!l.vinCheck;
     $('code').textContent = l.code.slice(0, 4) + '-' + l.code.slice(4);
     $('when').textContent = 'Leitura feita em ' + date(l.at, true) + ' · código emitido em ' + date(l.createdAt) + ' · disponível até ' + date(l.expiresAt);
+    // Outros laudos do mesmo chassi (de qualquer licença): quem vende pode ter feito vários e mostrado só um
+    var o = l.outros, others = $('others');
+    others.hidden = !(o && o.total > 0);
+    if (o && o.total > 0) {
+      others.textContent = (o.total === 1 ? 'Há outro laudo deste mesmo chassi no site' : 'Há mais ' + o.total + ' laudos deste mesmo chassi no site') +
+        (o.maisNovo ? ', e pelo menos um é mais novo que este. Peça o laudo mais recente.' : ', todos mais antigos que este. Se quiser, peça para ver.');
+    }
+    $('old').hidden = true;
     var old = (Date.now() - l.at) / 864e5;
     if (old > 30) {
       $('old').textContent = 'Este laudo tem ' + Math.floor(old) + ' dias. O carro pode ter mudado desde então: peça um novo.';
