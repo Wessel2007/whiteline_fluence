@@ -1,6 +1,6 @@
 {
-  "versionCode": 25,
-  "versionName": "1.5.3",
-  "notas": "Correções: a temperatura do câmbio não fica mais parada na tela quando o carro é desligado, e a estimativa de desgaste do fluido ficou mais confiável. Instale por cima: a chave continua.",
+  "versionCode": 26,
+  "versionName": "1.5.4",
+  "notas": "Agora o app avisa por voz quando o monitoramento do câmbio para com o carro andando, e mostra como evitar que o celular feche o app. Instale por cima: a chave continua.",
   "url": "https://whitelinefluence.com/cvt-monitor-novidades.html?utm_source=app-atualizacao"
 }
