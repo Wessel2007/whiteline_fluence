@@ -1,6 +1,6 @@
 {
-  "versionCode": 26,
-  "versionName": "1.5.4",
-  "notas": "Agora o app avisa por voz quando o monitoramento do câmbio para com o carro andando, e mostra como evitar que o celular feche o app. Instale por cima: a chave continua.",
+  "versionCode": 27,
+  "versionName": "1.6.0",
+  "notas": "Novo: sensores do motor e, no Fluence, códigos de erro do ABS, airbag, direção e outras centrais. Instale por cima: a chave continua.",
   "url": "https://whitelinefluence.com/cvt-monitor-novidades.html?utm_source=app-atualizacao"
 }
