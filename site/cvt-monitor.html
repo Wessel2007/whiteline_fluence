@@ -311,6 +311,10 @@ button{font-family:inherit}
 
 /* O app: três prints paradas (no celular, viram um carrossel de arrastar) */
 .wl-shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px)}
+.wl-novo{display:flex;flex-direction:column;gap:10px;margin:clamp(40px,6vw,72px) 0 clamp(20px,3vw,32px)}
+.wl-novo h3{margin:0;font-weight:900;font-stretch:112%;font-size:clamp(24px,3vw,36px);line-height:1.1;letter-spacing:-.02em}
+.wl-novo p{margin:0;max-width:640px;color:var(--muted);font-size:16px;line-height:1.55}
+@media (min-width:761px){.wl-shots-2{grid-template-columns:repeat(2,minmax(0,330px));justify-content:center}}
 .wl-shots figure{display:flex;flex-direction:column;align-items:center;gap:18px;margin:0}
 .wl-shots img{display:block;width:100%;max-width:290px;height:auto;border-radius:30px;border:1px solid rgba(255,255,255,.1);background:#0b0b0c;box-shadow:0 30px 70px -24px rgba(0,0,0,.85)}
 .wl-shots figcaption{max-width:290px;font-size:15.5px;line-height:1.55;color:var(--muted);text-wrap:pretty}
@@ -787,6 +791,21 @@ body:has(.wl-pop[open]){overflow:hidden}
         <figcaption><b>Desgaste do fluido</b>Um contador que só sobe com o óleo acima de 90&nbsp;°C mostra quanto da vida útil já foi e quanto falta até a troca.</figcaption>
       </figure>
     </div>
+    <div class="wl-novo" id="novo" data-reveal>
+      <span class="wl-num wl-mono">Novo na versão 1.6.0</span>
+      <h3>Agora o app olha além do câmbio.</h3>
+      <p>O câmbio continua sendo o foco. As telas novas ajudam a entender o resto do carro e a chegar na oficina com a informação certa.</p>
+    </div>
+    <div class="wl-shots wl-shots-2">
+      <figure data-reveal>
+        <img src="assets/cvt-app/sensores.jpg" width="644" height="1325" decoding="async" loading="lazy" alt="Tela Sensores do motor: estado da injeção, correção de combustível, sondas lambda e avanço de ignição">
+        <figcaption><b>Sensores do motor</b>Correção de combustível, sondas lambda, avanço de ignição e memória de erros, cada um com uma explicação curta. Cada carro mostra os sensores que informa.</figcaption>
+      </figure>
+      <figure data-reveal>
+        <img src="assets/cvt-app/outras-centrais.jpg" width="644" height="1325" decoding="async" loading="lazy" alt="Tela Códigos de erro com as outras centrais: um código guardado na direção elétrica e nenhum código no ABS, no airbag e no painel">
+        <figcaption><b>Códigos das outras centrais</b>ABS, airbag, direção elétrica, painel, ar-condicionado e mais, com o carro parado. Por enquanto, só no Renault Fluence.</figcaption>
+      </figure>
+    </div>
   </section>
 
   <!-- 04 COMPATIBILIDADE -->
@@ -946,7 +965,9 @@ body:has(.wl-pop[open]){overflow:hidden}
           <tr><td>Alerta por voz e com a tela apagada</td><td class="v">Nos 5 min</td><td class="c-full y">A viagem inteira</td></tr>
           <tr><td>Monitor ao vivo e gráficos com o seu carro</td><td class="n">Não</td><td class="c-full y">Sim</td></tr>
           <tr><td>Desgaste do fluido e consumo da viagem</td><td class="n">Não</td><td class="c-full y">Sim</td></tr>
-          <tr><td>Códigos de erro explicados em português</td><td class="n">Não</td><td class="c-full y">Sim</td></tr>
+          <tr><td>Códigos de erro do motor e do câmbio explicados em português</td><td class="n">Não</td><td class="c-full y">Sim</td></tr>
+          <tr><td>Códigos do ABS, airbag, direção e outras centrais (só no Fluence)</td><td class="n">Não</td><td class="c-full y">Sim</td></tr>
+          <tr><td>Sensores do motor: correção de combustível, sondas e ignição</td><td class="n">Não</td><td class="c-full y">Sim</td></tr>
           <tr><td>Histórico mensal e de viagens</td><td class="n">Não</td><td class="c-full y">Sim</td></tr>
           <tr><td>0 a 100 km/h e retomada</td><td class="n">Não</td><td class="c-full y">Sim</td></tr>
           <tr><td><a href="#laudo" style="text-decoration:underline;text-underline-offset:4px">Laudo do câmbio em PDF</a>, para avaliar um usado</td><td class="n">Não</td><td class="c-full y">1 incluso</td></tr>
@@ -1022,7 +1043,8 @@ body:has(.wl-pop[open]){overflow:hidden}
       <details><summary>Funciona no Lancer?</summary><p>Sim, no Mitsubishi Lancer 2.0 com câmbio CVT. Ele usa o mesmo câmbio do Fluence (Jatco JF011E), e o app lê a temperatura do óleo, a relação e as polias pela central da Mitsubishi. O app reconhece o carro sozinho ao conectar, e dá para escolher em Configurações › Carro. Use os 5 minutos grátis por dia para conferir no seu antes de comprar.</p></details>
       <details><summary>Funciona no Sentra?</summary><p>Sim, no Nissan Sentra 2.0 com câmbio CVT, desde a versão 1.3.0. O app lê a temperatura do óleo, a relação, as polias e o lockup pela central da Nissan, e foi calibrado com um Sentra de verdade, de um seguidor do canal. O app reconhece o carro sozinho ao conectar, e dá para escolher em Configurações › Carro. Use os 5 minutos grátis por dia para conferir no seu antes de comprar.</p></details>
       <details><summary>Funciona no iPhone?</summary><p>Não. Por enquanto o CVT Monitor é só para Android 8 ou mais novo.</p></details>
-      <details><summary>O app mexe em alguma coisa no carro?</summary><p>Não. Ele só lê os dados que o módulo do câmbio e o do motor já informam. O app não tem nenhuma função que grave algo nas centrais: não dá para apagar, zerar ou ajustar nada, nem sem querer.</p></details>
+      <details><summary>O app mexe em alguma coisa no carro?</summary><p>Não. Ele só lê os dados que as centrais do carro já informam. O app não tem nenhuma função que grave algo nas centrais: não dá para apagar, zerar ou ajustar nada, nem sem querer.</p></details>
+      <details><summary>O app lê códigos do ABS e do airbag?</summary><p>No Renault Fluence, sim, desde a versão 1.6.0. Com o carro parado, abra Mais › Códigos de erro e toque em “Ler as outras centrais”: o app lê ABS, airbag, direção elétrica, painel, ar-condicionado e outras. Alguns códigos da marca ainda não têm descrição, e nesses casos o app mostra o código e o tipo de falha para você levar à oficina. No Lancer e no Sentra, por enquanto, ele lê só o motor e o câmbio.</p></details>
       <details><summary>O app apaga os códigos de erro?</summary><p>Não. Ele lê os códigos do câmbio e do motor e explica cada um em português, mas não apaga. Apagar sem resolver a causa só esconde o problema: isso fica com a oficina, depois do conserto.</p></details>
       <details><summary>O que é o laudo do câmbio e quanto custa?</summary><p>É um PDF com os códigos de erro, o sinal de memória apagada, o contador do fluido (no Sentra) e as medidas de um test drive de uns 15 minutos, para quem vai comprar ou vender um CVT usado. Sai com um código que o comprador confere aqui no site. A licença já vem com 1 laudo, inclusive para quem comprou antes. Mais laudos: 1 por R$ 24,90, 3 por R$ 59,90 ou 5 por R$ 89,90. Veja <a href="#laudo" style="text-decoration:underline;text-underline-offset:4px">como funciona</a>.</p></details>
       <details><summary>Comprei só laudos, sem a licença. Como uso?</summary><p>Chega por e-mail um código de laudos (LAU-XXXX-XXXX). Baixe o app, toque em “Tenho uma chave de acesso”, digite o código e toque em Ativar. O laudo fica liberado em Mais › Laudo do câmbio; o resto do app funciona como na versão gratuita. Se depois você comprar a licença, os laudos que sobraram passam para ela. Já tem a licença? Digite o código em Mais › Laudo do câmbio › Tenho um código de laudos.</p></details>
